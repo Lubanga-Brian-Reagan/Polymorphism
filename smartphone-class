@@ -1,0 +1,43 @@
+# Parent class
+class Smartphone:
+    def __init__(self, brand, model, storage):
+        self.brand = brand
+        self.model = model
+        self.storage = storage
+        self.__battery = 100  # encapsulation: private attribute
+
+    def use(self, hours):
+        self.__battery -= hours * 10
+        if self.__battery < 0:
+            self.__battery = 0
+        print(f"{self.model} used for {hours} hour(s). Battery now: {self.__battery}%")
+
+    def charge(self):
+        self.__battery = 100
+        print(f"{self.model} is now fully charged!")
+
+    def get_battery(self):
+        return self.__battery
+
+
+# Child class (inheritance + polymorphism)
+class GamingPhone(Smartphone):
+    def __init__(self, brand, model, storage, gpu):
+        super().__init__(brand, model, storage)  # Call parent constructor
+        self.gpu = gpu
+
+    # Polymorphism: redefine use()
+    def use(self, hours):
+        print(f"Playing heavy games on {self.model} 🎮")
+        super().use(hours * 2)  # drains battery faster
+
+
+# Example usage
+phone1 = Smartphone("Apple", "iPhone 14", "256GB")
+phone2 = GamingPhone("Asus", "ROG Phone 6", "512GB", "Adreno GPU")
+
+phone1.use(2)
+phone2.use(2)
+
+print("iPhone battery:", phone1.get_battery())
+print("ROG Phone battery:", phone2.get_battery())
